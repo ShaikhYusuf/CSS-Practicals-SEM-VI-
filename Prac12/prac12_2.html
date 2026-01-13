@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+<head>
+    <title>Student Details</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="StudentController">
+
+    <h3>Student Details</h3>
+
+    <p>Name: {{ name }}</p>
+    <p>Roll No: {{ roll }}</p>
+    <p>Marks: {{ marks }}</p>
+
+    <script>
+        var app = angular.module("studentApp", []);
+
+        app.controller("StudentController", function($scope) {
+            $scope.name = "Amit";
+            $scope.roll = 101;
+            $scope.marks = 85;
+        });
+    </script>
+
+</body>
+</html>

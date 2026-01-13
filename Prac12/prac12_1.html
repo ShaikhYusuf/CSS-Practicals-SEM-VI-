@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Practical 12 - AngularJS Controllers</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body>
+
+    <div ng-controller="MainController">
+        <h2>Main Controller</h2>
+        <p>Message: {{ message }}</p>
+    </div>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("MainController", function($scope) {
+            $scope.message = "Welcome to AngularJS Controller";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>10 Students Data</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myController">
+
+<table border="1">
+    <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+    </tr>
+
+    <tr ng-repeat="s in students">
+        <td>{{ s.roll }}</td>
+        <td>{{ s.name }}</td>
+    </tr>
+</table>
+
+<script>
+    var app = angular.module("myApp", []);
+
+    app.controller("myController", function($scope) {
+        $scope.students = [
+            {roll:1,name:"A"},
+            {roll:2,name:"B"},
+            {roll:3,name:"C"},
+            {roll:4,name:"D"},
+            {roll:5,name:"E"},
+            {roll:6,name:"F"},
+            {roll:7,name:"G"},
+            {roll:8,name:"H"},
+            {roll:9,name:"I"},
+            {roll:10,name:"J"}
+        ];
+    });
+</script>
+
+</body>
+</html>

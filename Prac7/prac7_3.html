@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Registration Form</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myController">
+
+    <h3>Registration Form</h3>
+
+    <form ng-submit="submitForm()">
+        Name: <input type="text" ng-model="user.name"><br><br>
+        Email: <input type="email" ng-model="user.email"><br><br>
+        Mobile: <input type="text" ng-model="user.mobile"><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <h3>Entered Details</h3>
+    <p>Name: {{ user.name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Mobile: {{ user.mobile }}</p>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myController", function($scope) {
+            $scope.user = {};
+
+            $scope.submitForm = function() {
+                // Data automatically displayed using two-way binding
+            };
+        });
+    </script>
+
+</body>
+</html>

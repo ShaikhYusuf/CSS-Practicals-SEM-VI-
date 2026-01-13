@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html ng-app>
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+
+<form>
+    Username:
+    <input type="text" ng-model="username"><br><br>
+
+    <button ng-click="submitted=true">Submit</button>
+
+    <p ng-show="submitted && !username">
+        Username is required
+    </p>
+</form>
+
+</body>
+</html>

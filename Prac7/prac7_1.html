@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Practical 7 - Two Way Data Binding</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myController">
+
+    <h2>Two Way Data Binding Example</h2>
+
+    Enter Name:
+    <input type="text" ng-model="username">
+
+    <p>You entered: {{ username }}</p>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myController", function($scope) {
+            $scope.username = "";
+        });
+    </script>
+
+</body>
+</html>

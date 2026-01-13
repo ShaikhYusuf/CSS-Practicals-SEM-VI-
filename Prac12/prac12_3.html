@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Nested Controllers</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body>
+
+    <div ng-controller="ParentController">
+        <h3>Parent Controller</h3>
+        <p>Parent Message: {{ parentMsg }}</p>
+
+        <div ng-controller="ChildController">
+            <h4>Child Controller</h4>
+            <p>Child Message: {{ childMsg }}</p>
+            <p>Access Parent Message: {{ parentMsg }}</p>
+        </div>
+    </div>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("ParentController", function($scope) {
+            $scope.parentMsg = "This is Parent Controller";
+        });
+
+        app.controller("ChildController", function($scope) {
+            $scope.childMsg = "This is Child Controller";
+        });
+    </script>
+
+</body>
+</html>

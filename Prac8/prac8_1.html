@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Practical 8 - AngularJS Filters</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myController">
+
+    <h2>AngularJS Filters Example</h2>
+
+    <p><b>Original Text:</b> {{ message }}</p>
+    <p><b>Uppercase:</b> {{ message | uppercase }}</p>
+    <p><b>Lowercase:</b> {{ message | lowercase }}</p>
+
+    <p><b>Amount:</b> {{ amount | currency }}</p>
+
+    <p><b>Date:</b> {{ today | date:'MM/dd/yyyy' }}</p>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myController", function($scope) {
+            $scope.message = "Welcome to AngularJS";
+            $scope.amount = 2500;
+            $scope.today = new Date();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Employee Registration Form</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h2>Employee Registration Form</h2>
+
+<form name="empForm" novalidate>
+
+    Name:
+    <input type="text" name="ename" ng-model="employee.name" required>
+    <span ng-show="empForm.ename.$touched && empForm.ename.$invalid">
+        Name is required
+    </span>
+    <br><br>
+
+    Email:
+    <input type="email" name="email" ng-model="employee.email" required>
+    <span ng-show="empForm.email.$touched && empForm.email.$invalid">
+        Valid Email is required
+    </span>
+    <br><br>
+
+    Age:
+    <input type="number" name="age" ng-model="employee.age" required>
+    <span ng-show="empForm.age.$touched && empForm.age.$invalid">
+        Age is required
+    </span>
+    <br><br>
+
+    Gender:
+    <input type="radio" ng-model="employee.gender" value="Male"> Male
+    <input type="radio" ng-model="employee.gender" value="Female"> Female
+    <br><br>
+
+    Department:
+    <select ng-model="employee.dept" required>
+        <option value="">Select</option>
+        <option>IT</option>
+        <option>HR</option>
+        <option>Finance</option>
+    </select>
+    <br><br>
+
+    <button type="submit" ng-disabled="empForm.$invalid">
+        Register
+    </button>
+
+</form>
+
+<script>
+    var app = angular.module("myApp", []);
+    app.controller("myCtrl", function($scope) {
+        $scope.employee = {};
+    });
+</script>
+
+</body>
+</html>

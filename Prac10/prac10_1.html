@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Practical 10 - Display Data in Table</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+        table, th, td {
+            border: 1px solid black;
+            text-align: center;
+            padding: 8px;
+        }
+        th {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+
+<body ng-controller="myController">
+
+    <h2>Student Data Table</h2>
+
+    <table>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Marks</th>
+        </tr>
+
+        <tr ng-repeat="student in students">
+            <td>{{ student.roll }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.marks }}</td>
+        </tr>
+    </table>
+
+    <script>
+        var app = angular.module("myApp", []);
+
+        app.controller("myController", function($scope) {
+            $scope.students = [
+                { roll: 1, name: "Amit", marks: 85 },
+                { roll: 2, name: "Ravi", marks: 78 },
+                { roll: 3, name: "Sneha", marks: 90 }
+            ];
+        });
+    </script>
+
+</body>
+</html>
